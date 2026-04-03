@@ -1,0 +1,79 @@
+import re  # Import regex module for pattern matching
+
+# Function to validate user input
+def is_valid_input(password):
+    # Check if password is empty
+    if not password:
+        print("Error: Password cannot be empty.")
+        return False
+    
+    # Check for spaces in password
+    if " " in password:
+        print("Error: Password cannot contain spaces.")
+        return False
+
+    # Check minimum length requirement
+    if len(password) < 4:
+        print("Error: Password must be at least 4 characters long.")
+        return False
+
+    # If all checks pass, input is valid
+    return True
+
+
+# Function to evaluate password strength
+def check_password_strength(password):
+    score = 0  # Initialize score
+
+    # Check password length
+    if len(password) >= 12:
+        score += 2  # Strong length
+    elif len(password) >= 8:
+        score += 1  # متوسط length
+
+    # Check for lowercase letters
+    if re.search(r"[a-z]", password):
+        score += 1
+
+    # Check for uppercase letters
+    if re.search(r"[A-Z]", password):
+        score += 1
+
+    # Check for numbers
+    if re.search(r"[0-9]", password):
+        score += 1
+
+    # Check for special characters
+    if re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
+        score += 1
+
+    # List of very common weak passwords
+    common_passwords = ["password", "123456", "qwerty", "password123", "admin"]
+
+    # If password is in common list, automatically weak
+    if password.lower() in common_passwords:
+        return "Weak"
+
+    # Determine final strength based on score
+    if score <= 2:
+        return "Weak"
+    elif score <= 4:
+        return "Medium"
+    else:
+        return "Strong"
+
+
+# Main program loop
+while True:
+    # Ask user for password input
+    pwd = input("Enter a password: ")
+
+    # Validate input before checking strength
+    if not is_valid_input(pwd):
+        continue  # Skip and ask again if invalid
+
+    # Check password strength
+    strength = check_password_strength(pwd)
+
+    # Display result
+    print(f"Password strength: {strength}\n")
